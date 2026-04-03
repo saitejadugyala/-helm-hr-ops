@@ -55,3 +55,7 @@ logs/
 
 # Emergent
 .emergent/
+-e 
+# Environment files
+*.env
+*.env.*
