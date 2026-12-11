@@ -6,7 +6,7 @@ A manager-facing HR operations dashboard that streamlines task distribution, tea
 
 ---
 
-## 🎯 Overview
+## [38;5;39m[22m[1m[0mOverview
 
 Helm HR Ops helps people managers, HR operations leads, and shift supervisors to:
 - **Distribute tasks** quickly and transparently
@@ -16,67 +16,73 @@ Helm HR Ops helps people managers, HR operations leads, and shift supervisors to
 
 ---
 
-## ✨ Features
+## [38;5;39m[22m[1m[0mFeatures
 
-### 📊 Dashboard & KPIs
+### [38;5;39m[22m[1m[0m[38;5;45mDashboard & KPIs[0m
 - **Real-time metrics**: Open tasks, fill rate, utilization, conflicts
 - **Live calculations** from database (not hardcoded)
 - **Trend indicators** showing changes from previous period
 
-### 📋 Task Management
+### [38;5;39m[22m[1m[0m[38;5;45mTask Management[0m
 - **Kanban board** with drag-and-drop (To Do, In Progress, Blocked)
 - **Task CRUD** operations with full details
 - **Skill-based** assignment
 - **Priority levels** and due date tracking
 - **Multi-assignee** support
 
-### 📅 Schedule Management
+### [38;5;39m[22m[1m[0m[38;5;45mSchedule Management[0m
 - **Weekly calendar** view with drag-and-drop
 - **Conflict detection** for overlapping meetings and overtime
 - **Time slot** management (8 AM - 8 PM)
 - **Event types**: Tasks, Meetings, Leave
 
-### 👥 Team Management
+### [38;5;39m[22m[1m[0m[38;5;45mTeam Management[0m
 - **Team member** profiles with skills and availability
 - **Workload tracking** (current hours vs. capacity)
 - **Department-based** organization
 - **Grid and list** view modes
 
-### 🤖 AI Recommendations (UI Ready)
+### [38;5;39m[22m[1m[0m[38;5;45m🤖 AI Recommendations (UI Ready)[0m
 - Expandable recommendation cards
 - Before/after comparison metrics
 - Impact analysis and reasoning
 - Ready for LLM integration
 
----
-
-## 🏗️ Architecture
-
-```
-┌─────────────────┐
-│  React Frontend │  (Port 3000)
-│  + Tailwind CSS │
-│  + Shadcn UI    │
-└────────┬────────┘
-         │
-         │ REST API
-         │
-┌────────▼────────┐
-│  FastAPI Backend│  (Port 8001)
-│  + Pydantic     │
-└────────┬────────┘
-         │
-         │ Motor
-         │
-┌────────▼────────┐
-│    MongoDB      │  (Port 27017)
-│   Database      │
-└─────────────────┘
-```
+### [38;5;39m[22m[1m[0m[38;5;45mBookmark Management[0m
+- Integration of Bookmark CRUD APIs
+- User-specific bookmarks for quick access
+- Validation and error handling utilities
+- Consistent RESTful endpoint design
 
 ---
 
-## 🚀 Getting Started
+## [38;5;39m[22m[1m[0mArchitecture
+
+```
+
+  React Frontend   (Port 3000)
+  + Tailwind CSS 
+  + Shadcn UI    
+
+         
+          REST API
+         
+
+  FastAPI Backend  (Port 8001)
+  + Pydantic     
+
+         
+          Motor
+         
+
+    MongoDB        (Port 27017)
+   Database      
+
+```
+
+---
+
+## [38;5;39m[22m[1m[0mGetting Started
 
 ### Prerequisites
 - Node.js 18+ and Yarn
@@ -141,7 +147,7 @@ Access the app at: `http://localhost:3000`
 
 ---
 
-## 📁 Project Structure
+## [38;5;39m[22m[1m[0mProject Structure
 
 ```
 /app
@@ -150,14 +156,19 @@ Access the app at: `http://localhost:3000`
 │   │   ├── task.py
 │   │   ├── team_member.py
 │   │   ├── schedule.py
+│   │   ├── bookmark.py      # New Bookmark model
 │   │   └── kpi.py
 │   ├── routes/              # API endpoints
 │   │   ├── tasks.py
 │   │   ├── team.py
 │   │   ├── schedule.py
+│   │   ├── bookmarks.py     # New Bookmark CRUD routes
 │   │   └── kpis.py
 │   ├── server.py            # FastAPI app
 │   ├── seed.py              # Database seeding script
+│   ├── utils/               # Utility functions
+│   │   ├── validation.py    # Central validation
+│   │   └── error_handling.py
 │   └── requirements.txt     # Python dependencies
 │
 ├── frontend/
@@ -172,6 +183,7 @@ Access the app at: `http://localhost:3000`
 │   │   │   ├── Tasks.jsx
 │   │   │   ├── Schedule.jsx
 │   │   │   ├── Team.jsx
+│   │   │   ├── Bookmarks.jsx # Frontend page for bookmarks
 │   │   │   ├── Reports.jsx
 │   │   │   └── Settings.jsx
 │   │   ├── services/        # API service layer
@@ -185,7 +197,7 @@ Access the app at: `http://localhost:3000`
 
 ---
 
-## 🔑 Authentication
+## [38;5;39m[22m[1m[0mAuthentication
 
 Currently using **localStorage-based authentication** for demo purposes.
 
@@ -199,7 +211,7 @@ Or sign up with any email (minimum 6 character password).
 
 ---
 
-## 🔌 API Endpoints
+## [38;5;39m[22m[1m[0mAPI Endpoints
 
 ### Base URL
 ```
@@ -233,6 +245,13 @@ http://localhost:8001/api
 ### KPIs
 - `GET /api/kpis/` - Get calculated KPIs
 
+### Bookmarks
+- `GET /api/bookmarks/` - Get all bookmarks for user
+- `POST /api/bookmarks/` - Create new bookmark
+- `GET /api/bookmarks/{bookmark_id}` - Get bookmark by ID
+- `PUT /api/bookmarks/{bookmark_id}` - Update bookmark
+- `DELETE /api/bookmarks/{bookmark_id}` - Delete bookmark
+
 ### Example API Call
 
 ```bash
@@ -252,11 +271,25 @@ curl -X POST http://localhost:8001/api/tasks/ \
     "due_date": "Mon",
     "due_date_full": "January 27, 2025"
   }'
+
+# Example Bookmark Operations
+
+# Create a bookmark
+curl -X POST http://localhost:8001/api/bookmarks/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "user_id": "user-123",
+    "title": "Important Task",
+    "url": "/tasks/task-1"
+  }'
+
+# Get all bookmarks for the user
+curl -X GET http://localhost:8001/api/bookmarks/?user_id=user-123
 ```
 
 ---
 
-## 🛠️ Tech Stack
+## [38;5;39m[22m[1m[0mTech Stack
 
 ### Frontend
 - **React 18** - UI library
@@ -282,7 +315,7 @@ curl -X POST http://localhost:8001/api/tasks/ \
 
 ---
 
-## 📊 Data Models
+## [38;5;39m[22m[1m[0mData Models
 
 ### Task
 ```python
@@ -335,9 +368,23 @@ curl -X POST http://localhost:8001/api/tasks/ \
 }
 ```
 
+### Bookmark
+```python
+{
+  "id": "bookmark-1",
+  "user_id": "user-123",
+  "title": "Important Task",
+  "url": "/tasks/task-1",
+  "tags": ["urgent", "finance"],
+  "created_date": "Feb 10, 2025"
+}
+```
+
+Bookmarks store user-specific links for quick access to tasks, schedules, or reports. Tags allow categorizing bookmarks for filtering.
+
 ---
 
-## 🧪 Testing
+## [38;5;39m[22m[1m[0mTesting
 
 ### Backend API Testing
 
@@ -347,6 +394,9 @@ curl http://localhost:8001/api/kpis/
 
 # Test tasks endpoint
 curl http://localhost:8001/api/tasks/
+
+# Test bookmarks endpoint
+curl http://localhost:8001/api/bookmarks/
 ```
 
 ### Frontend Testing
@@ -356,10 +406,11 @@ Access the following pages:
 2. **Tasks** - `http://localhost:3000/tasks`
 3. **Schedule** - `http://localhost:3000/schedule`
 4. **Team** - `http://localhost:3000/team`
+5. **Bookmarks** - `http://localhost:3000/bookmarks`
 
 ---
 
-## 🎨 Design System
+## [38;5;39m[22m[1m[0mDesign System
 
 ### Colors
 - **Primary**: Deep teal (#1b6d85)
@@ -381,27 +432,27 @@ Built with **Shadcn UI** - accessible, customizable components:
 
 ---
 
-## 📈 Roadmap
+## [38;5;39m[22m[1m[0mRoadmap
 
-### ✅ Phase 1: Backend Foundation (COMPLETE)
+### [1004[94m[1m Phase 1: Backend Foundation (COMPLETE) [0m
 - REST API with FastAPI
 - MongoDB integration
 - Frontend-backend connection
 - Real-time KPI calculations
 
-### 🔄 Phase 2: Business Logic (IN PROGRESS)
+### [1004[93m[1m Phase 2: Business Logic (IN PROGRESS) [0m
 - Workload calculation when assigning tasks
 - Conflict detection for scheduling
 - Availability tracking
 - Validation rules
 
-### 🔮 Phase 3: AI Integration (PLANNED)
+### [1004[95m[1m Phase 3: AI Integration (PLANNED) [0m
 - LLM integration (OpenAI/Claude/Gemini)
 - Skill matching algorithm
 - Smart assignment suggestions
 - Capacity optimization
 
-### 🚀 Phase 4: Production Ready (PLANNED)
+### [1004[92m[1m Phase 4: Production Ready (PLANNED) [0m
 - JWT authentication
 - Role-based access control
 - External integrations (Calendar, HRIS)
@@ -410,7 +461,7 @@ Built with **Shadcn UI** - accessible, customizable components:
 
 ---
 
-## 🐛 Known Issues
+## [38;5;39m[22m[1m[0mKnown Issues
 
 1. **Authentication**: Currently frontend-only (localStorage)
 2. **AI Recommendations**: UI ready but not generating (hardcoded)
@@ -419,7 +470,7 @@ Built with **Shadcn UI** - accessible, customizable components:
 
 ---
 
-## 🤝 Contributing
+## [38;5;39m[22m[1m[0mContributing
 
 ### Running in Development
 
@@ -442,7 +493,7 @@ yarn start
 
 ---
 
-## 📝 Environment Variables
+## [38;5;39m[22m[1m[0mEnvironment Variables
 
 ### Backend (.env)
 ```env
@@ -456,11 +507,11 @@ CORS_ORIGINS=*
 REACT_APP_BACKEND_URL=http://localhost:8001
 ```
 
-> ⚠️ **Never commit .env files or hardcode credentials!**
+> [31m[1mNever commit .env files or hardcode credentials![0m
 
 ---
 
-## 🔒 Security Notes
+## [38;5;39m[22m[1m[0mSecurity Notes
 
 - All API calls use environment variables
 - MongoDB connections via secure URLs
@@ -469,13 +520,13 @@ REACT_APP_BACKEND_URL=http://localhost:8001
 
 ---
 
-## 📄 License
+## [38;5;39m[22m[1m[0mLicense
 
 This project is for demonstration purposes.
 
 ---
 
-## 👥 Team & Support
+## [38;5;39m[22m[1m[0mTeam & Support
 
 Built for people managers, HR operations leads, and shift supervisors.
 
@@ -485,7 +536,7 @@ For questions or issues, refer to the codebase documentation in:
 
 ---
 
-## 🎯 Quick Start Checklist
+## [38;5;39m[22m[1m[0mQuick Start Checklist
 
 - [ ] Install dependencies (backend + frontend)
 - [ ] Configure `.env` files
@@ -496,4 +547,4 @@ For questions or issues, refer to the codebase documentation in:
 - [ ] Login with demo credentials
 - [ ] Explore the dashboard!
 
-**Happy managing! 🚀**
+**Happy managing! [38;5;33m[1m[0m[0m🚀**
